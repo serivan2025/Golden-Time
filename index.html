@@ -2095,18 +2095,21 @@
     // ===================
 
  
-  const params = new URLSearchParams(window.location.search);
-  const phone = params.get('phone');
-  if (phone) {
-    setTimeout(function () {
-      fetch('https://rivas09.app.n8n.cloud/webhook/tempo-site', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phone, tempo: 15 }),
-        keepalive: true
-      });
-    }, 15000); // 15 segundos
-  }
+const params = new URLSearchParams(window.location.search);
+const phone = params.get('phone');
+
+if (phone && !localStorage.getItem('cashout_enviado_' + phone)) {
+  setTimeout(function () {
+    fetch('https://rivas09.app.n8n.cloud/webhook/tempo-site', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phone, tempo: 15 }),
+      keepalive: true
+    });
+    // marca que já disparou para este phone neste navegador
+    localStorage.setItem('cashout_enviado_' + phone, '1');
+  }, 15000); // 15 segundos
+}
 
   </script>
 </body>
