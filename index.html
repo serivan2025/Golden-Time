@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '795169496756642');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=795169496756642&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Momento de Ouro</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #071019;
+      --bg-2: #0b1320;
+      --card: rgba(17, 27, 39, 0.88);
+      --card-border: rgba(255, 215, 100, 0.12);
+      --gold: #f4c95d;
+      --gold-2: #ffdf8b;
+      --gold-3: #fff1bf;
+      --green: #26d07c;
+      --yellow: #ffbf47;
+      --red: #ff5c5c;
+      --text: #eef4ff;
+      --muted: #97a7bc;
+      --shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      --shadow-gold: 0 14px 35px rgba(244, 201, 93, 0.18);
+      --radius: 20px;
+      --sticky-height: 92px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(244, 201, 93, 0.09), transparent 25%),
+        linear-gradient(180deg, #071019 0%, #0b1320 45%, #070d16 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--sticky-height) + 24px);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.22;
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+
+    .glow.one {
+      width: 180px;
+      height: 180px;
+      background: rgba(244, 201, 93, 0.35);
+      top: 8%;
+      left: -30px;
+    }
+
+    .glow.two {
+      width: 220px;
+      height: 220px;
+      background: rgba(38, 208, 124, 0.16);
+      top: 42%;
+      right: -60px;
+      animation-delay: 2s;
+    }
+
+    .glow.three {
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 92, 92, 0.16);
+      bottom: 10%;
+      left: 25%;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.05); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 14px 10px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(244, 201, 93, 0.26), rgba(255, 223, 139, 0.08));
+      border: 1px solid rgba(255, 223, 139, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .status-live {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(38, 208, 124, 0.1);
+      border: 1px solid rgba(38, 208, 124, 0.22);
+      color: #baf5d4;
+      font-size: 12px;
+      white-space: nowrap;
+      animation: pulseLive 1.6s infinite;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .lang-switch:hover,
+    .lang-switch:active {
+      transform: translateY(-1px);
+      border-color: rgba(255,223,139,0.22);
+      background: rgba(255,223,139,0.08);
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(38, 208, 124, 0.10); }
+      50% { box-shadow: 0 0 0 10px rgba(38, 208, 124, 0.01); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(244,201,93,0.22), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(244, 201, 93, 0.08);
+      border: 1px solid rgba(244, 201, 93, 0.18);
+      color: var(--gold-2);
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      line-height: 1.08;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero p,
+    .urgency-strip p,
+    .highlight-card p,
+    .cta-card p,
+    .exit-box p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .hero-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 15px;
+      color: var(--gold-2);
+      margin-bottom: 4px;
+    }
+
+    .info-box span {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .urgency-strip {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: 0.25s ease;
+    }
+
+    .urgency-strip.low {
+      background: linear-gradient(135deg, rgba(255,105,180,0.12), rgba(255,105,180,0.04));
+      border: 1px solid rgba(255,105,180,0.22);
+    }
+
+    .urgency-strip.medium {
+      background: linear-gradient(135deg, rgba(168,85,247,0.14), rgba(168,85,247,0.05));
+      border: 1px solid rgba(168,85,247,0.24);
+    }
+
+    .urgency-strip.high {
+      background: linear-gradient(135deg, rgba(255,60,60,0.15), rgba(255,60,60,0.05));
+      border: 1px solid rgba(255,60,60,0.25);
+    }
+
+    .urgency-strip strong {
+      font-size: 14px;
+      color: var(--gold-3);
+    }
+
+    .attention-bar {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .attention-fill {
+      height: 100%;
+      width: 68%;
+      border-radius: inherit;
+      animation: moveAttention 2.4s ease-in-out infinite;
+      transform-origin: left;
+      transition: 0.25s ease;
+    }
+
+    .attention-fill.low {
+      background: linear-gradient(90deg, #ff69b4, #ff9bd1);
+      box-shadow: 0 0 18px rgba(255,105,180,0.24);
+    }
+
+    .attention-fill.medium {
+      background: linear-gradient(90deg, #a855f7, #c084fc);
+      box-shadow: 0 0 18px rgba(168,85,247,0.24);
+    }
+
+    .attention-fill.high {
+      background: linear-gradient(90deg, #ff3c3c, #ff7070);
+      box-shadow: 0 0 18px rgba(255,60,60,0.26);
+    }
+
+    @keyframes moveAttention {
+      0%, 100% { width: 58%; }
+      50% { width: 83%; }
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .risk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .risk-name {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .risk-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .risk-badge.green {
+      background: rgba(255, 105, 180, 0.10);
+      color: #ffc1e1;
+      border-color: rgba(255, 105, 180, 0.22);
+    }
+
+    .risk-badge.yellow {
+      background: rgba(168, 85, 247, 0.10);
+      color: #dfc1ff;
+      border-color: rgba(168, 85, 247, 0.22);
+    }
+
+    .risk-badge.red {
+      background: rgba(255, 60, 60, 0.10);
+      color: #ffc0c0;
+      border-color: rgba(255, 60, 60, 0.22);
+    }
+
+    .risk-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .risk-percent {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .risk-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(38, 208, 124, 0.5);
+      animation: pulseDot 1.5s infinite;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.32); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 105, 180, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0); }
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+        rgba(4, 9, 16, 0.8);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .chart-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 100% 38px, 32px 100%;
+      opacity: 0.28;
+    }
+
+    #riskCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Avião de estudo: substitui visualmente o gráfico, sem alterar a lógica de risco */
+    .plane-hint {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      z-index: 2;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: rgba(238,244,255,0.58);
+      font-size: 10px;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .chart-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .micro-status {
+      font-size: 12px;
+      color: var(--gold-2);
+    }
+
+    .highlight-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(244,201,93,0.18);
+      box-shadow: 0 14px 36px rgba(244,201,93,0.10);
+    }
+
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,201,93,0.18), transparent 70%);
+    }
+
+    .highlight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(244,201,93,0.10);
+      color: var(--gold-2);
+      border: 1px solid rgba(244,201,93,0.14);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .house-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .compat-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      color: var(--gold-3);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .cta-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .cta-highlight {
+      margin-top: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      color: var(--gold-3);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s ease;
+      text-align: center;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      color: #1f1702;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+      box-shadow: 0 12px 30px rgba(244, 201, 93, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 2.6s infinite;
+    }
+
+    @keyframes btnShine {
+      0% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-primary:hover,
+    .btn-primary:active,
+    .btn-secondary:hover,
+    .btn-secondary:active {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .cta-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .shake {
+      animation: shakeBtn 0.55s ease;
+    }
+
+    @keyframes shakeBtn {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+      100% { transform: translateX(0); }
+    }
+
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      padding: 10px 12px 12px;
+      background: linear-gradient(180deg, rgba(6, 10, 16, 0.12), rgba(6, 10, 16, 0.96) 35%);
+      backdrop-filter: blur(10px);
+    }
+
+    .sticky-cta-inner {
+      max-width: 460px;
+      margin: 0 auto;
+      background: rgba(12, 20, 31, 0.94);
+      border: 1px solid rgba(255,223,139,0.12);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    .sticky-btn {
+      min-height: 52px;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .sticky-btn.primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #1f1702;
+    }
+
+    .sticky-btn.secondary {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .sticky-btn:active {
+      transform: scale(0.98);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 104px;
+      width: calc(100% - 24px);
+      max-width: 430px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(9, 16, 25, 0.96);
+      border: 1px solid rgba(255, 223, 139, 0.16);
+      box-shadow: var(--shadow);
+      animation: toastIn 0.35s ease;
+    }
+
+    .toast-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(244, 201, 93, 0.12);
+      color: var(--gold-2);
+      font-size: 14px;
+    }
+
+    .toast-body strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .toast-body p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exit-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 14, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .exit-modal.show {
+      display: flex;
+    }
+
+    .exit-box {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, rgba(17, 27, 39, 0.98), rgba(10, 18, 28, 0.98));
+      border: 1px solid rgba(255, 223, 139, 0.14);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      animation: modalUp 0.25s ease;
+    }
+
+    @keyframes modalUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exit-box h4 {
+      font-size: 22px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .exit-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 191, 71, 0.12);
+      border: 1px solid rgba(255, 191, 71, 0.22);
+      color: #ffe0a3;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .toast.demo-toast {
+      border: 1px solid rgba(255, 191, 71, 0.26);
+    }
+
+    .toast.demo-toast .toast-icon {
+      background: rgba(255, 191, 71, 0.12);
+      color: #ffe0a3;
+    }
+
+    @media (min-width: 768px) {
+      .app {
+        max-width: 520px;
+        padding-top: 20px;
+      }
+
+      .hero h2 {
+        font-size: 30px;
+      }
+
+      .chart-wrap {
+        height: 260px;
+      }
+
+      .sticky-cta-inner {
+        max-width: 520px;
+      }
+    }
+
+    .risk-history{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+    .risk-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .risk-history-title{font-size:12px;font-weight:800;letter-spacing:.3px;color:#f1f5f9;text-transform:uppercase}
+    .risk-history-total{font-size:11px;color:var(--muted)}
+    .risk-history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .risk-history-item{min-width:0;padding:10px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055)}
+    .risk-history-item-top{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;margin-bottom:5px}
+    .risk-history-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+    .risk-history-time{font-size:17px;font-weight:800;line-height:1.1;color:#fff}
+    .risk-history-percent{margin-top:4px;font-size:10px;color:var(--muted)}
+    .risk-history-current{margin-top:10px;font-size:10px;color:var(--muted)}
+    @media(max-width:520px){.risk-history-grid{grid-template-columns:1fr}.risk-history-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}.risk-history-item-top{margin-bottom:0}.risk-history-percent{margin-top:0;text-align:right}}
+  </style>
+</head>
+<body>
+  <div class="bg-glow">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div class="brand-text">
+          <h1>Momento de Ouro</h1>
+          <p id="brandSubtitle">Predictor Gratis - Analise de Aviator </p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-live" id="onlineStatus">● 37 online · </div>
+        <button type="button" class="lang-switch" id="langToggleBtn">PT | EN</button>
+      </div>
+    </header>
+
+    <section class="urgency-strip low" id="urgencyStrip">
+      <strong id="urgencyTitle">🟢 Risco Baixo Detectado</strong>
+      <p id="urgencyText">Momento mais favorável para apostar. O sistema so Funciona com a casa recomendadas.</p>
+      <div class="attention-bar">
+        <div class="attention-fill low" id="attentionFill"></div>
+      </div>
+    </section>
+
+    <section class="card hero">
+      <div class="mini-label" id="miniCompatibleLabel">⚡ 2 opções compatíveis</div>
+      <h2 id="heroTitle">Analisando o Risco das Casas para Entradas</h2>
+      <p id="heroText">
+        O sistema so funciona com as opções recomendadas abaixo.
+        Cria conta em uma delas para continuar.
+      </p>
+
+      <div class="demo-badge" id="demoBadgeLabel"> Analise / Aviator</div>
+
+      <div class="hero-info">
+        <div class="info-box">
+          <strong id="infoLiveLabel">Live</strong>
+          <span id="infoLiveSub">leitura actualizada</span>
+        </div>
+        <div class="info-box">
+          <strong>2</strong>
+          <span id="infoHousesSub">casas compatíveis</span>
+        </div>
+        <div class="info-box">
+          <strong>Fast</strong>
+          <span id="infoFastSub">uso rápido</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h3 id="panelTitle">Painel de risco do Aviator</h3>
+        <span id="clockText">Actualizado agora</span>
+      </div>
+
+      <div class="risk-head">
+        <div class="risk-name" id="currentStateLabel">Estado actual</div>
+        <div id="riskBadge" class="risk-badge green">Baixo risco</div>
+      </div>
+
+      <div class="risk-main">
+        <div>
+          <div id="riskPercent" class="risk-percent">27%</div>
+          <div id="riskSub" class="risk-sub">Leitura favorável em observação</div>
+        </div>
+        <div class="pulse-dot" id="pulseDot"></div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-grid"></div>
+        <canvas id="riskCanvas"></canvas>
+      </div>
+
+      <div class="chart-footer">
+        <div id="microStatus" class="micro-status">Sistema a acompanhar as velas...</div>
+      </div>
+
+      <div class="risk-history" id="riskHistory">
+        <div class="risk-history-head"><div class="risk-history-title" id="riskHistoryTitle">Histórico de risco</div><div class="risk-history-total" id="riskHistoryTotal">Total: 00:00</div></div>
+        <div class="risk-history-grid">
+          <div class="risk-history-item"><div class="risk-history-item-top"><span class="risk-history-dot" style="background:#ff69b4"></span><span id="riskHistoryLowLabel">Baixo · Rosa</span></div><div class="risk-history-time" id="riskHistoryLowTime">00:00</div><div class="risk-history-percent" id="riskHistoryLowPercent">0%</div></div>
+          <div class="risk-history-item"><div class="risk-history-item-top"><span class="risk-history-dot" style="background:#a855f7"></span><span id="riskHistoryMediumLabel">Médio · Roxo</span></div><div class="risk-history-time" id="riskHistoryMediumTime">00:00</div><div class="risk-history-percent" id="riskHistoryMediumPercent">0%</div></div>
+          <div class="risk-history-item"><div class="risk-history-item-top"><span class="risk-history-dot" style="background:#ff3c3c"></span><span id="riskHistoryHighLabel">Alto · Vermelho</span></div><div class="risk-history-time" id="riskHistoryHighTime">00:00</div><div class="risk-history-percent" id="riskHistoryHighPercent">0%</div></div>
+        </div>
+        <div class="risk-history-current" id="riskHistoryCurrent">A contar a zona actual...</div>
+      </div>
+
+    </section>
+
+    <section class="card highlight-card">
+      <div class="highlight-top">
+        <div>
+          <div class="mini-label" style="margin-bottom:8px;" id="highlightMiniLabel">🔥 Opção principal</div>
+          <div class="house-name" id="houseNameLabel">REGISTAR</div>
+        </div>
+        <div class="highlight-badge" id="highlightBadgeLabel">Mais destacada</div>
+      </div>
+
+      <p id="highlightText">
+        Esta é a opção geralmente mais estável para novas contas. <br>
+      </p>
+
+      <div class="compat-note" id="compatNote">
+        Para continuar com o Momento de Ouro, usa uma das duas opções compatíveis abaixo.
+      </div>
+    </section>
+
+    <section class="card cta-card" id="ctaSection">
+      <h3 id="ctaTitle">Cria conta e continua agora</h3>
+      <p id="ctaText">Escolhe uma das duas casas compatíveis com o sistema.</p>
+
+      <div class="cta-highlight" id="ctaHighlight">
+        Quando o risco estiver favorável, faca as suas melhores apostas com consciência.
+      </div>
+
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-primary" id="option1Btn">⚡ REGISTAR</a>
+        <a href="#" class="btn btn-secondary" id="option2Btn">🔒 REGISTAR</a>
+      </div>
+
+      <div class="cta-note" id="ctaNote">
+        Escolhe uma opção e continua.
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta">
+    <div class="sticky-cta-inner">
+      <a href="#" class="sticky-btn primary" id="stickyOption1Btn">REGISTAR</a>
+      <a href="#" class="sticky-btn secondary" id="stickyOption2Btn">REGISTAR</a>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <div class="exit-modal" id="exitModal">
+    <div class="exit-box">
+      <h4 id="exitTitle">Queres sair agora?</h4>
+      <p id="exitText">
+        Podes perder a oportunidade de continuar a usar o sistema com uma das opções compatíveis.
+      </p>
+
+      <div class="exit-actions">
+        <a href="#ctaSection" class="btn btn-primary" id="stayBtn">Continuar agora</a>
+        <button class="btn btn-secondary" id="closeExitModalBtn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // INÍCIO: LINKS PRINCIPAIS
+    // =========================
+    const OPTION_1_LINK = "https://bwredir.com/2ITF?p=%2Fregistration%2F";
+    const OPTION_2_LINK = "https://bwredir.com/2ITF?p=%2Fregistration%2F";
+    // ======================
+    // FIM: LINKS PRINCIPAIS
+    // ======================
+
+    // ============================
+    // INÍCIO: REFERÊNCIAS DO DOM
+    // ============================
+    const riskCanvas = document.getElementById("riskCanvas");
+    const ctx = riskCanvas.getContext("2d");
+
+    const urgencyStripEl = document.getElementById("urgencyStrip");
+    const urgencyTitleEl = document.getElementById("urgencyTitle");
+    const urgencyTextEl = document.getElementById("urgencyText");
+    const attentionFillEl = document.getElementById("attentionFill");
+
+    const riskPercentEl = document.getElementById("riskPercent");
+    const riskBadgeEl = document.getElementById("riskBadge");
+    const riskSubEl = document.getElementById("riskSub");
+    const microStatusEl = document.getElementById("microStatus");
+    const clockTextEl = document.getElementById("clockText");
+    const pulseDotEl = document.getElementById("pulseDot");
+    const riskHistoryTotalEl = document.getElementById("riskHistoryTotal");
+    const riskHistoryLowLabelEl = document.getElementById("riskHistoryLowLabel");
+    const riskHistoryMediumLabelEl = document.getElementById("riskHistoryMediumLabel");
+    const riskHistoryHighLabelEl = document.getElementById("riskHistoryHighLabel");
+    const riskHistoryLowTimeEl = document.getElementById("riskHistoryLowTime");
+    const riskHistoryMediumTimeEl = document.getElementById("riskHistoryMediumTime");
+    const riskHistoryHighTimeEl = document.getElementById("riskHistoryHighTime");
+    const riskHistoryLowPercentEl = document.getElementById("riskHistoryLowPercent");
+    const riskHistoryMediumPercentEl = document.getElementById("riskHistoryMediumPercent");
+    const riskHistoryHighPercentEl = document.getElementById("riskHistoryHighPercent");
+    const riskHistoryCurrentEl = document.getElementById("riskHistoryCurrent");
+
+    const option1Btn = document.getElementById("option1Btn");
+    const option2Btn = document.getElementById("option2Btn");
+    const stickyOption1Btn = document.getElementById("stickyOption1Btn");
+    const stickyOption2Btn = document.getElementById("stickyOption2Btn");
+
+    const toastWrap = document.getElementById("toastWrap");
+    const exitModal = document.getElementById("exitModal");
+    const onlineStatusEl = document.getElementById("onlineStatus");
+    const stayBtn = document.getElementById("stayBtn");
+    const closeExitModalBtn = document.getElementById("closeExitModalBtn");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const brandSubtitleEl = document.getElementById("brandSubtitle");
+    const miniCompatibleLabelEl = document.getElementById("miniCompatibleLabel");
+    const heroTitleEl = document.getElementById("heroTitle");
+    const heroTextEl = document.getElementById("heroText");
+    const demoBadgeLabelEl = document.getElementById("demoBadgeLabel");
+    const infoLiveLabelEl = document.getElementById("infoLiveLabel");
+    const infoLiveSubEl = document.getElementById("infoLiveSub");
+    const infoHousesSubEl = document.getElementById("infoHousesSub");
+    const infoFastSubEl = document.getElementById("infoFastSub");
+    const panelTitleEl = document.getElementById("panelTitle");
+    const currentStateLabelEl = document.getElementById("currentStateLabel");
+    const highlightMiniLabelEl = document.getElementById("highlightMiniLabel");
+    const houseNameLabelEl = document.getElementById("houseNameLabel");
+    const highlightBadgeLabelEl = document.getElementById("highlightBadgeLabel");
+    const highlightTextEl = document.getElementById("highlightText");
+    const compatNoteEl = document.getElementById("compatNote");
+    const ctaTitleEl = document.getElementById("ctaTitle");
+    const ctaTextEl = document.getElementById("ctaText");
+    const ctaHighlightEl = document.getElementById("ctaHighlight");
+    const ctaNoteEl = document.getElementById("ctaNote");
+    const exitTitleEl = document.getElementById("exitTitle");
+    const exitTextEl = document.getElementById("exitText");
+    // =========================
+    // FIM: REFERÊNCIAS DO DOM
+    // =========================
+
+    const translations = {
+      pt: {
+        htmlLang: "pt",
+        brandSubtitle: "Predictor Gratis - Analise de Aviator",
+        miniCompatibleLabel: "⚡ 2 opções compatíveis",
+        heroTitle: "Analisando o Risco das Casas",
+        heroText: "O sistema funciona apenas com as opções recomendadas abaixo. Cria conta em uma delas para continuar.",
+        demoBadgeLabel: "Analise / Aviator",
+        infoLiveLabel: "Live",
+        infoLiveSub: "leitura actualizada",
+        infoHousesSub: "casas compatíveis",
+        infoFastSub: "uso rápido",
+        panelTitle: "Painel de risco",
+        currentStateLabel: "Estado actual",
+        updatedNow: "Actualizado agora",
+        updatedAtPrefix: "Actualizado às",
+        riskLow: "Baixo risco",
+        riskModerate: "Risco moderado",
+        riskHigh: "Alto risco",
+        riskSubLow: "Leitura favorável em observação",
+        riskSubModerate: "Oscilação intermédia detectada",
+        riskSubHigh: "Atenção reforçada na leitura actual",
+        microLow: "Velas a indicar momento mais favorável...",
+        microModerate: "Velas em zona moderada de análise...",
+        microHigh: "Velas em zona de maior atenção...",
+        riskHistoryTitle: "Histórico de risco", riskHistoryTotal: "Total", riskHistoryLowLabel: "Baixo · Rosa", riskHistoryMediumLabel: "Médio · Roxo", riskHistoryHighLabel: "Alto · Vermelho", riskHistoryCurrent: "Zona actual: {zone}",
+        urgencyLowTitle: "🟢 Risco Baixo Detectado",
+        urgencyLowText: "Momento mais favorável para Apostar. Escolhe uma das opções abaixo para continuar.",
+        urgencyModerateTitle: "⚠️ Risco Moderado Detectado",
+        urgencyModerateText: "Oscilação moderada em análise. Continua atento e escolhe uma das opções compatíveis.",
+        urgencyHighTitle: "🚨 Risco Alto Detectado",
+        urgencyHighText: "Zona de maior atenção no painel. Continua com cuidado e activa uma das opções para seguir.",
+        highlightMiniLabel: "🔥 Opção principal",
+        houseNameLabel: "Opção 1",
+        highlightBadgeLabel: "Mais destacada",
+        highlightText: "Esta é a opção geralmente mais estável para novas contas. <br>Opção 2 também está disponível.",
+        compatNote: "Para continuar com o Momento de Ouro, usa uma das duas opções compatíveis abaixo.",
+        ctaTitle: "Cria conta e continua agora",
+        ctaText: "Escolhe uma das duas casas compatíveis com o sistema.",
+        ctaHighlight: "Quando o risco estiver favorável, faça as suas melhores apostas com consciência..",
+        option1Btn: "⚡ REGISTAR 1",
+        option2Btn: "🔒 REGISTAR 2",
+        ctaNote: "Escolhe uma opção e continua.",
+        stickyOption1Btn: "REGISTAR",
+        stickyOption2Btn: "REGISTAR",
+        exitTitle: "Queres sair agora?",
+        exitText: "Podes perder a oportunidade de continuar a usar o sistema com uma das opções compatíveis.",
+        stayBtn: "Continuar agora",
+        closeExitModalBtn: "Fechar",
+        toastTitle: "Resultados",
+        toastMessage: (name, amount) => `${name} Faturou ${amount}.`,
+        onlineStatus: (total) => `● ${total} online · `,
+        langButton: "PT | EN"
+      },
+      en: {
+        htmlLang: "en",
+        brandSubtitle: "Free Predictor - Aviator Analysis",
+        miniCompatibleLabel: "⚡ 2 compatible options",
+        heroTitle: "Analyzing Candles and House Risk",
+        heroText: "The system works with the recommended options below. Create an account in one of them to continue.",
+        demoBadgeLabel: "Analysis / Aviator",
+        infoLiveLabel: "Live",
+        infoLiveSub: "updated reading",
+        infoHousesSub: "compatible houses",
+        infoFastSub: "fast use",
+        panelTitle: "Risk panel",
+        currentStateLabel: "Current state",
+        updatedNow: "Updated now",
+        updatedAtPrefix: "Updated at",
+        riskLow: "Low risk",
+        riskModerate: "Moderate risk",
+        riskHigh: "High risk",
+        riskSubLow: "Favorable reading under observation",
+        riskSubModerate: "Intermediate oscillation detected",
+        riskSubHigh: "Extra caution on the current reading",
+        microLow: "Candles indicate a more favorable moment...",
+        microModerate: "Candles in a moderate analysis zone...",
+        microHigh: "Candles in a higher attention zone...",
+        riskHistoryTitle: "Risk history", riskHistoryTotal: "Total", riskHistoryLowLabel: "Low · Pink", riskHistoryMediumLabel: "Medium · Purple", riskHistoryHighLabel: "High · Red", riskHistoryCurrent: "Current zone: {zone}",
+        urgencyLowTitle: "🟢 Low Risk Detected",
+        urgencyLowText: "Most favorable moment on the panel. Choose one of the options below to continue.",
+        urgencyModerateTitle: "⚠️ Moderate Risk Detected",
+        urgencyModerateText: "Moderate oscillation under analysis. Stay alert and choose one of the compatible options.",
+        urgencyHighTitle: "🚨 High Risk Detected",
+        urgencyHighText: "Higher attention zone on the panel. Continue carefully and activate one of the options to proceed.",
+        highlightMiniLabel: "🔥 Main option",
+        houseNameLabel: "Option 1",
+        highlightBadgeLabel: "Most highlighted",
+        highlightText: "This is usually the most stable option for new accounts. <br>Option 2 is also available.",
+        compatNote: "To continue with Momento de Ouro, use one of the two compatible options below.",
+        ctaTitle: "Create an account and continue now",
+        ctaText: "Choose one of the two houses compatible with the system.",
+        ctaHighlight: "When the risk is favorable, enjoy more and stay responsible.",
+        option1Btn: "⚡ Create account on Option 1",
+        option2Btn: "🔒 Create account on Option 2",
+        ctaNote: "Choose one option and continue.",
+        stickyOption1Btn: "Activate Option 1",
+        stickyOption2Btn: "Option 2",
+        exitTitle: "Do you want to leave now?",
+        exitText: "You may lose the chance to keep using the system with one of the compatible options.",
+        stayBtn: "Continue now",
+        closeExitModalBtn: "Close",
+        toastTitle: "Results",
+        toastMessage: (name, amount) => `${name} earned ${amount}.`,
+        onlineStatus: (total) => `● ${total} online · `,
+        langButton: "EN | PT"
+      }
+    };
+
+    let currentLang = "pt";
+
+    function detectInitialLanguage() {
+      const savedLang = localStorage.getItem("momentoDeOuroLang");
+      if (savedLang && translations[savedLang]) return savedLang;
+
+      const browserLanguages = Array.isArray(navigator.languages) ? navigator.languages : [navigator.language || navigator.userLanguage || ""];
+      const hasPortuguese = browserLanguages.some(lang => String(lang).toLowerCase().startsWith("pt"));
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      const portugueseTimezones = ["Africa/Maputo", "Africa/Luanda", "Europe/Lisbon"];
+
+      if (hasPortuguese || portugueseTimezones.includes(timezone)) {
+        return "pt";
+      }
+
+      return "en";
+    }
+
+    function t(key, ...args) {
+      const dict = translations[currentLang] || translations.pt;
+      const value = dict[key];
+
+      if (typeof value === "function") {
+        return value(...args);
+      }
+
+      return value ?? key;
+    }
+
+    function applyLanguage(lang) {
+      if (!translations[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem("momentoDeOuroLang", lang);
+      document.documentElement.lang = t("htmlLang");
+
+      brandSubtitleEl.textContent = t("brandSubtitle");
+      miniCompatibleLabelEl.textContent = t("miniCompatibleLabel");
+      heroTitleEl.textContent = t("heroTitle");
+      heroTextEl.textContent = t("heroText");
+      demoBadgeLabelEl.textContent = ` ${t("demoBadgeLabel")}`;
+      infoLiveLabelEl.textContent = t("infoLiveLabel");
+      infoLiveSubEl.textContent = t("infoLiveSub");
+      infoHousesSubEl.textContent = t("infoHousesSub");
+      infoFastSubEl.textContent = t("infoFastSub");
+      panelTitleEl.textContent = t("panelTitle");
+      currentStateLabelEl.textContent = t("currentStateLabel");
+      highlightMiniLabelEl.textContent = t("highlightMiniLabel");
+      houseNameLabelEl.textContent = t("houseNameLabel");
+      highlightBadgeLabelEl.textContent = t("highlightBadgeLabel");
+      highlightTextEl.innerHTML = t("highlightText");
+      compatNoteEl.textContent = t("compatNote");
+      ctaTitleEl.textContent = t("ctaTitle");
+      ctaTextEl.textContent = t("ctaText");
+      ctaHighlightEl.textContent = t("ctaHighlight");
+      option1Btn.textContent = t("option1Btn");
+      option2Btn.textContent = t("option2Btn");
+      ctaNoteEl.textContent = t("ctaNote");
+      stickyOption1Btn.textContent = t("stickyOption1Btn");
+      stickyOption2Btn.textContent = t("stickyOption2Btn");
+      exitTitleEl.textContent = t("exitTitle");
+      exitTextEl.textContent = t("exitText");
+      stayBtn.textContent = t("stayBtn");
+      closeExitModalBtn.textContent = t("closeExitModalBtn");
+      langToggleBtn.textContent = t("langButton");
+      updateRiskHistoryLabels();
+
+      updateClockText();
+      updateOnlineDemo();
+      updateRiskUI(Math.round(currentRisk));
+    }
+
+    function toggleLanguageManually() {
+      const nextLang = currentLang === "pt" ? "en" : "pt";
+      applyLanguage(nextLang);
+    }
+
+    option1Btn.href = OPTION_1_LINK;
+    option2Btn.href = OPTION_2_LINK;
+    stickyOption1Btn.href = OPTION_1_LINK;
+    stickyOption2Btn.href = OPTION_2_LINK;
+
+    let candles = [];
+    let currentPrice = 34;
+    let currentRisk = 27;
+    let exitModalShown = false;
+    let allowExitModal = true;
+
+    // ================================
+    // INÍCIO: SIMULAÇÃO VISUAL DEMO
+    // ================================
+    const DEMO_MODE = true;
+
+    const mozNames = [
+      "António Nhatumbo","Nelson Cossa","Felisberto Machava","Tomás Bila","Hermínio Mabunda",
+      "Sérgio Matola","Alfredo Chivale","Alberto Zitha","Januário Baloi","Carlos Sitoe",
+      "Eusébio Mucavele","Paulo Tembe","Afonso Guambe","Emílio Nhantumbo","Domingos Mavota",
+      "Salvador Chissano","Arlindo Mbanze","Rui Cumbane","Valter Mucanga","Hilário Massinga",
+      "João Mucavel","Rafael Mabote","Ismael Ussene","Rogério Chaúque","Anselmo Maunze",
+      "Aldino Matusse","Justino Mussanhane","Pedro Cumbana","Tito Mondlane","Virgílio Sumbane",
+      "Mateus Langa","Ernesto Simango","Albino Moiane","Joaquim Mahumane","Elísio Mavie",
+      "Bento Balate","Nélio Motaze","Moisés Mucasse","Roberto Chivambo","Elias Manganhela",
+      "Vasco Maphissa","Adriano Maluleque","Joel Mavimbe","Efraim Momade","Belmiro Cuamba",
+      "Raimundo Mahate","Mário Muianga","Zacarias Mucave","Samuel Jone","Arão Cossa",
+      "Amélia Sitoe","Celina Mabunda","Marta Machava","Anabela Cossa","Jéssica Baloi",
+      "Ivone Tembe","Helena Bila","Marlene Guambe","Elsa Zitha","Noémia Mbanze",
+      "Rita Chivale","Julieta Massinga","Sónia Cumbane","Carla Mucavele","Dalila Mavota",
+      "Neusa Matola","Alcina Nhantumbo","Dina Mahumane","Lurdes Mucanga","Tânia Balate",
+      "Mónica Simango","Eunice Maunze","Yara Mabote","Glória Moiane","Zena Mussanhane",
+      "Elisa Sumbane","Marisa Langa","Ofélia Chaúque","Madalena Matusse","Nádia Mavimbe",
+      "Rosa Mucasse","Cremilda Cuamba","Margarida Momade","Natália Maphissa","Aida Manganhela",
+      "Leonor Muianga","Palmira Jone","Inácia Mahate","Sandra Mondlane","Fátima Maluleque",
+      "Belita Nhatumbo","Teresinha Tembe","Aurora Cossa","Alina Sitoe","Brígida Mabunda",
+      "Adelina Machava","Olívia Bila","Emília Guambe","Josefina Baloi","Lídia Massinga",
+      "Abel Tembe","Celso Matola","Inocêncio Bila","Mariano Mabunda","Osvaldo Cossa",
+      "Teodoro Mucavele","Gilberto Baloi","Leopoldo Sitoe","Avelino Chivale","Jacinto Guambe",
+      "Marcelo Mavota","Edson Mbanze","Nilton Maunze","Armando Mussanhane","Alcides Cumbane",
+      "Fabrício Mahate","Cláudio Mucasse","Genito Maphissa","Hermenegildo Momade","Octávio Moiane",
+      "Sandro Jone","Décio Mucanga","Flávio Manganhela","Lázaro Mondlane","Norberto Maluleque",
+      "Belchior Muianga","Casimiro Simango","Délcio Zitha","Estevão Mabote","Gaspar Matusse",
+      "Horácio Sumbane","Jorge Massinga","Lourenço Chaúque","Manuel Mavimbe","Nuno Balate",
+      "Orlando Mahumane","Pascoal Cuamba","Quitério Cossa","Ricardo Tembe","Sebastião Bila",
+      "Thabo Mokoena","Sipho Dlamini","Bongani Ndlovu","Sibusiso Khumalo","Lerato Molefe",
+      "Amara Okafor","Chinedu Eze","Kelechi Nwosu","Ifeanyi Obi","Adaeze Okoye",
+      "Kwame Mensah","Kojo Boateng","Yaw Asante","Ama Owusu","Akosua Addo",
+      "Moussa Diarra","Ibrahima Traoré","Cheikh Ndiaye","Aminata Diallo","Fatou Camara",
+      "Abdoulaye Ba","Oumar Sow","Mariam Koné","Bakary Coulibaly","Aïssata Touré",
+      "Tesfaye Bekele","Dawit Alemu","Selamawit Tadesse","Yonas Haile","Hana Mekonnen",
+      "Juma Mwangi","Akinyi Otieno","Baraka Kilonzo","Zawadi Kamau","Neema Wanjiku",
+      "Mandla Zulu","Nkosazana Mbeki","Ayanda Cele","Nomsa Mthembu","Lindiwe Dube",
+      "Chukwudi Okoro","Nana Osei","Sena Mensimah","Boubacar Cissé","Khadija Sow"
+    ];
+
+    let demoNameIndex = 0;
+    let demoNamePool = [];
+    // ==============================
+    // FIM: SIMULAÇÃO VISUAL DEMO
+    // ==============================
+
+    // ===========================
+    // INÍCIO: META PIXEL HELPERS
+    // ===========================
+    function trackMetaEvent(eventName, params = {}) {
+      try {
+        if (typeof fbq === "function") {
+          fbq("track", eventName, params);
+        }
+      } catch (error) {
+        console.warn("Erro ao enviar evento do Pixel:", error);
+      }
+    }
+
+    function trackLeadClick(buttonName, destinationUrl) {
+      trackMetaEvent("Lead", {
+        content_name: buttonName,
+        content_category: "Momento de Ouro",
+        destination: destinationUrl
+      });
+    }
+    // ========================
+    // FIM: META PIXEL HELPERS
+    // ========================
+
+    // ========================
+    // INÍCIO: FUNÇÕES ÚTEIS
+    // ========================
+    function randomBetween(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function formatClockText() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      return `${t("updatedAtPrefix")} ${h}:${m}:${s}`;
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function formatMoneyMT(value) {
+      return `${value.toLocaleString("pt-PT")} MT`;
+    }
+
+    function getNextDemoName() {
+      if (demoNamePool.length === 0 || demoNameIndex >= demoNamePool.length) {
+        demoNamePool = shuffleArray([...mozNames]);
+        demoNameIndex = 0;
+      }
+
+      const name = demoNamePool[demoNameIndex];
+      demoNameIndex += 1;
+      return name;
+    }
+
+    function getDemoAmount() {
+      return randomBetween(345, 22600);
+    }
+
+    function getDemoOnlineCount() {
+      return randomBetween(3, 148);
+    }
+
+    function getRiskZone(value) {
+      if (value <= 35) return "green";
+      if (value <= 65) return "yellow";
+      return "red";
+    }
+
+    function getRiskLabel(value) {
+      if (value <= 35) return t("riskLow");
+      if (value <= 65) return t("riskModerate");
+      return t("riskHigh");
+    }
+
+    function getRiskSubText(value) {
+      if (value <= 35) return t("riskSubLow");
+      if (value <= 65) return t("riskSubModerate");
+      return t("riskSubHigh");
+    }
+
+    function getMicroStatus(value) {
+      if (value <= 35) return t("microLow");
+      if (value <= 65) return t("microModerate");
+      return t("microHigh");
+    }
+    // =====================
+    // FIM: FUNÇÕES ÚTEIS
+    // =====================
+
+    // ==================================
+    // INÍCIO: ATUALIZAÇÃO VISUAL DO RISCO
+    // ==================================
+    function updateUrgencyStrip(value) {
+      let title = "";
+      let text = "";
+      let stripClass = "";
+      let fillClass = "";
+
+      if (value <= 35) {
+        title = t("urgencyLowTitle");
+        text = t("urgencyLowText");
+        stripClass = "low";
+        fillClass = "low";
+      } else if (value <= 65) {
+        title = t("urgencyModerateTitle");
+        text = t("urgencyModerateText");
+        stripClass = "medium";
+        fillClass = "medium";
+      } else {
+        title = t("urgencyHighTitle");
+        text = t("urgencyHighText");
+        stripClass = "high";
+        fillClass = "high";
+      }
+
+      urgencyTitleEl.textContent = title;
+      urgencyTextEl.textContent = text;
+      urgencyStripEl.className = `urgency-strip ${stripClass}`;
+      attentionFillEl.className = `attention-fill ${fillClass}`;
+    }
+
+    function updatePulseColor(value) {
+      if (value <= 35) {
+        pulseDotEl.style.background = "#ff69b4";
+      } else if (value <= 65) {
+        pulseDotEl.style.background = "#a855f7";
+      } else {
+        pulseDotEl.style.background = "#ff3c3c";
+      }
+    }
+
+    function triggerCTAHighlight(value) {
+      if (value > 35) return;
+
+      option1Btn.classList.remove("shake");
+      stickyOption1Btn.classList.remove("shake");
+
+      void option1Btn.offsetWidth;
+      void stickyOption1Btn.offsetWidth;
+
+      option1Btn.classList.add("shake");
+      stickyOption1Btn.classList.add("shake");
+    }
+
+    function updateRiskUI(value) {
+      const zone = getRiskZone(value);
+
+      riskPercentEl.textContent = `${value}%`;
+      riskBadgeEl.textContent = getRiskLabel(value);
+      riskSubEl.textContent = getRiskSubText(value);
+      microStatusEl.textContent = getMicroStatus(value);
+
+      riskBadgeEl.className = `risk-badge ${zone}`;
+      updateUrgencyStrip(value);
+      updatePulseColor(value);
+      triggerCTAHighlight(value);
+    }
+    // ===============================
+    // FIM: ATUALIZAÇÃO VISUAL DO RISCO
+    // ===============================
+
+    // ===========================
+    // INÍCIO: AVIÃO E OSCILAÇÃO VISUAL
+    // ===========================
+    // A lógica original continua a mesma:
+    // - candles continuam a gerar currentRisk
+    // - os mesmos limites 0-35 / 36-65 / 66-100 continuam válidos
+    // - apenas a representação visual foi trocada pelo avião.
+    let planeVisualY = null;
+    let planeTargetY = null;
+    let planeVisualRotation = 0;
+    let lastPlaneTime = performance.now();
+
+    const RISK_HISTORY_KEY = "momentoDeOuroRiskHistoryV1";
+    let riskHistory = { low:0, medium:0, high:0, total:0, lastTimestamp:null, currentZone:null };
+
+    function loadRiskHistory(){
+      try{
+        const saved=localStorage.getItem(RISK_HISTORY_KEY);
+        if(!saved) return;
+        const d=JSON.parse(saved);
+        if(!d || typeof d!=="object") return;
+        riskHistory.low=Number(d.low)||0;
+        riskHistory.medium=Number(d.medium)||0;
+        riskHistory.high=Number(d.high)||0;
+        riskHistory.total=Number(d.total)||0;
+        riskHistory.currentZone=d.currentZone||null;
+        riskHistory.lastTimestamp=null;
+      }catch(e){ console.warn("Não foi possível carregar o histórico de risco:",e); }
+    }
+
+    function saveRiskHistory(){
+      try{ localStorage.setItem(RISK_HISTORY_KEY,JSON.stringify({low:riskHistory.low,medium:riskHistory.medium,high:riskHistory.high,total:riskHistory.total,currentZone:riskHistory.currentZone})); }
+      catch(e){ console.warn("Não foi possível guardar o histórico de risco:",e); }
+    }
+
+    function historyBucket(zone){ return zone==="green" ? "low" : zone==="yellow" ? "medium" : "high"; }
+
+    function formatDuration(ms){
+      const sec=Math.max(0,Math.floor(ms/1000));
+      const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+      return h>0 ? `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    }
+
+    function updateRiskHistoryUI(){
+      const low=riskHistory.low, medium=riskHistory.medium, high=riskHistory.high;
+      const total=Math.max(0,low+medium+high); riskHistory.total=total;
+      riskHistoryLowTimeEl.textContent=formatDuration(low);
+      riskHistoryMediumTimeEl.textContent=formatDuration(medium);
+      riskHistoryHighTimeEl.textContent=formatDuration(high);
+      riskHistoryTotalEl.textContent=`${t("riskHistoryTotal")}: ${formatDuration(total)}`;
+      const base=total||1;
+      riskHistoryLowPercentEl.textContent=`${Math.round(low/base*100)}%`;
+      riskHistoryMediumPercentEl.textContent=`${Math.round(medium/base*100)}%`;
+      riskHistoryHighPercentEl.textContent=`${Math.round(high/base*100)}%`;
+      const labels={green:t("riskLow"),yellow:t("riskModerate"),red:t("riskHigh")};
+      const z=labels[riskHistory.currentZone||getRiskZone(currentRisk)];
+      riskHistoryCurrentEl.textContent=t("riskHistoryCurrent").replace("{zone}",z);
+    }
+
+    function updateRiskHistoryLabels(){
+      riskHistoryLowLabelEl.textContent=t("riskHistoryLowLabel");
+      riskHistoryMediumLabelEl.textContent=t("riskHistoryMediumLabel");
+      riskHistoryHighLabelEl.textContent=t("riskHistoryHighLabel");
+      updateRiskHistoryUI();
+    }
+
+    function trackRiskTime(){
+      const now=Date.now(), zone=getRiskZone(currentRisk);
+      if(riskHistory.lastTimestamp===null){ riskHistory.lastTimestamp=now; riskHistory.currentZone=zone; updateRiskHistoryUI(); return; }
+      const elapsed=Math.min(Math.max(now-riskHistory.lastTimestamp,0),5000);
+      riskHistory[historyBucket(riskHistory.currentZone||zone)]+=elapsed;
+      riskHistory.lastTimestamp=now;
+      if(zone!==riskHistory.currentZone) riskHistory.currentZone=zone;
+      updateRiskHistoryUI(); saveRiskHistory();
+    }
+
+    function resizeCanvas() {
+      const rect = riskCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+
+      riskCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      riskCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+
+      if (planeVisualY === null) {
+        planeVisualY = getPlaneY(currentRisk, rect.height);
+      }
+
+      if (planeTargetY === null) {
+        planeTargetY = getPlaneY(currentRisk, rect.height);
+      }
+
+      drawPlane();
+    }
+
+    function generateInitialCandles() {
+      candles = [];
+      currentPrice = 34;
+
+      for (let i = 0; i < 28; i++) {
+        const volatility = randomBetween(-6, 6);
+        const open = currentPrice;
+        const close = clamp(open + volatility, 8, 92);
+
+        const high = clamp(Math.max(open, close) + randomBetween(2, 8), 8, 100);
+        const low = clamp(Math.min(open, close) - randomBetween(2, 8), 0, 100);
+
+        candles.push({ open, close, high, low });
+        currentPrice = close;
+      }
+
+      currentRisk = clamp(candles[candles.length - 1].close, 8, 92);
+      updateRiskUI(Math.round(currentRisk));
+    }
+
+    function advanceCandles() {
+      const last = candles[candles.length - 1];
+      const drift = randomBetween(-12, 12);
+      const open = last.close;
+      const close = clamp(open + drift, 8, 92);
+      const high = clamp(Math.max(open, close) + randomBetween(2, 8), 8, 100);
+      const low = clamp(Math.min(open, close) - randomBetween(2, 8), 0, 100);
+
+      candles.push({ open, close, high, low });
+
+      if (candles.length > 28) {
+        candles.shift();
+      }
+
+      currentRisk = Math.round(close);
+      updateRiskUI(currentRisk);
+
+      // O avião recebe exatamente o novo valor do risco como destino vertical.
+      // A animação contínua acompanha esse destino suavemente.
+      if (riskCanvas) {
+        planeTargetY = getPlaneY(currentRisk, riskCanvas.clientHeight);
+      }
+    }
+
+    function getPlaneY(value, height) {
+      const padding = 28;
+      const usableHeight = Math.max(80, height - padding * 2);
+
+      // 0 = parte inferior / 100 = parte superior,
+      // mantendo a mesma relação vertical usada pelo gráfico anterior.
+      return padding + ((100 - clamp(value, 0, 100)) / 100) * usableHeight;
+    }
+
+    function getRiskVisualColors(value) {
+      const zone = getRiskZone(value);
+
+      if (zone === "green") {
+        return {
+          main: "#ff69b4",
+          soft: "rgba(255,105,180,0.30)",
+          glow: "rgba(255,105,180,0.58)",
+          label: "baixo"
+        };
+      }
+
+      if (zone === "yellow") {
+        return {
+          main: "#a855f7",
+          soft: "rgba(168,85,247,0.30)",
+          glow: "rgba(168,85,247,0.58)",
+          label: "medio"
+        };
+      }
+
+      return {
+        main: "#ff3c3c",
+        soft: "rgba(255,60,60,0.30)",
+        glow: "rgba(255,60,60,0.62)",
+        label: "alto"
+      };
+    }
+
+    function drawPlane() {
+      if (!riskCanvas) return;
+
+      const width = riskCanvas.clientWidth;
+      const height = riskCanvas.clientHeight;
+
+      if (!width || !height) return;
+
+      const now = performance.now();
+      const delta = Math.min(40, now - lastPlaneTime);
+      lastPlaneTime = now;
+
+      if (planeVisualY === null) {
+        planeVisualY = getPlaneY(currentRisk, height);
+      }
+
+      if (planeTargetY === null) {
+        planeTargetY = getPlaneY(currentRisk, height);
+      }
+
+      /*
+       * MOVIMENTO CONTÍNUO:
+       * O risco continua sendo a referência principal da altura.
+       * O avião também avança horizontalmente e faz uma pequena
+       * oscilação natural, para não parecer parado entre as leituras.
+       */
+      const distance = planeTargetY - planeVisualY;
+
+      // Acompanha rapidamente mudanças reais de risco.
+      const followSpeed = 1 - Math.exp(-delta / 420);
+      planeVisualY += distance * followSpeed;
+
+      // Pequena ondulação visual, sem alterar o valor do risco.
+      const bob = Math.sin(now / 360) * 3.5;
+      const displayY = planeVisualY + bob;
+
+      // Direção da subida/descida baseada na variação real do risco.
+      const verticalSpeed = distance / Math.max(delta, 1);
+      const desiredRotation = clamp(-verticalSpeed * 0.20, -0.24, 0.24);
+      planeVisualRotation += (desiredRotation - planeVisualRotation) * 0.16;
+
+      const colors = getRiskVisualColors(currentRisk);
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Atmosfera/glow da zona atual.
+      const atmosphere = ctx.createRadialGradient(
+        width * 0.50,
+        displayY,
+        8,
+        width * 0.50,
+        displayY,
+        Math.max(100, width * 0.48)
+      );
+      atmosphere.addColorStop(0, colors.soft);
+      atmosphere.addColorStop(1, "rgba(4,9,16,0)");
+
+      ctx.fillStyle = atmosphere;
+      ctx.fillRect(0, 0, width, height);
+
+      // Linha de trajetória que mostra visualmente a oscilação.
+      ctx.save();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = colors.soft;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = colors.glow;
+      ctx.beginPath();
+
+      const points = 34;
+      for (let i = 0; i <= points; i++) {
+        const x = 18 + (width - 36) * (i / points);
+        const wave = Math.sin((now / 700) + i * 0.42) * 4;
+        const y = getPlaneY(currentRisk, height) + wave;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.stroke();
+      ctx.restore();
+
+      /*
+       * Pequenas partículas atrás do avião.
+       * Elas se deslocam continuamente e reforçam a sensação
+       * de voo sem interferir na leitura do risco.
+       */
+      ctx.save();
+      for (let i = 0; i < 8; i++) {
+        const travel = ((now / (7 + i * 0.8)) + i * 45) % (width + 60);
+        const x = width - travel;
+        const y = displayY + 12 + Math.sin(now / 500 + i) * 4;
+        const size = Math.max(1, 3.5 - i * 0.32);
+
+        ctx.globalAlpha = Math.max(0.08, 0.55 - i * 0.055);
+        ctx.fillStyle = colors.main;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      /*
+       * Voo horizontal contínuo.
+       * O risco controla Y; o X apenas dá vida ao avião.
+       */
+      const flightCycle = (now % 6200) / 6200;
+      const flightWave = Math.sin(flightCycle * Math.PI * 2);
+      const planeX = width * (0.50 + flightWave * 0.30);
+
+      ctx.save();
+      ctx.translate(planeX, displayY);
+      ctx.rotate(planeVisualRotation);
+
+      // Glow do avião.
+      ctx.shadowBlur = 28;
+      ctx.shadowColor = colors.glow;
+
+      // Corpo principal.
+      ctx.fillStyle = colors.main;
+      ctx.beginPath();
+      ctx.moveTo(38, 0);
+      ctx.lineTo(7, -6);
+      ctx.lineTo(-17, -5);
+      ctx.lineTo(-30, -12);
+      ctx.lineTo(-35, -10);
+      ctx.lineTo(-24, -1);
+      ctx.lineTo(-35, 9);
+      ctx.lineTo(-30, 11);
+      ctx.lineTo(-17, 5);
+      ctx.lineTo(7, 6);
+      ctx.closePath();
+      ctx.fill();
+
+      // Asa superior.
+      ctx.beginPath();
+      ctx.moveTo(5, -2);
+      ctx.lineTo(-8, -23);
+      ctx.lineTo(-15, -21);
+      ctx.lineTo(-9, -3);
+      ctx.closePath();
+      ctx.fill();
+
+      // Asa inferior.
+      ctx.beginPath();
+      ctx.moveTo(3, 2);
+      ctx.lineTo(-9, 23);
+      ctx.lineTo(-16, 21);
+      ctx.lineTo(-8, 3);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cauda.
+      ctx.beginPath();
+      ctx.moveTo(-20, -3);
+      ctx.lineTo(-28, -19);
+      ctx.lineTo(-33, -17);
+      ctx.lineTo(-28, -1);
+      ctx.closePath();
+      ctx.fill();
+
+      // Janela.
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(7,16,25,0.86)";
+      ctx.beginPath();
+      ctx.arc(19, -1, 2.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Pequena luz frontal.
+      ctx.fillStyle = "rgba(255,255,255,0.90)";
+      ctx.beginPath();
+      ctx.arc(34, 0, 1.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Indicador atual.
+      ctx.save();
+      ctx.font = "700 11px Arial, Helvetica, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = colors.main;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = colors.glow;
+      ctx.fillText(
+        `${Math.round(currentRisk)}% · ${colors.label}`,
+        width - 16,
+        20
+      );
+      ctx.restore();
+
+      requestAnimationFrame(drawPlane);
+    }
+    // ==============================
+    // FIM: AVIÃO E OSCILAÇÃO VISUAL
+    // ==============================
+
+    // ======================
+    // INÍCIO: TOASTS DEMO
+    // ======================
+    function createToast() {
+      if (!DEMO_MODE) return;
+
+      const personName = getNextDemoName();
+      const amount = getDemoAmount();
+
+      const toast = document.createElement("div");
+      toast.className = "toast demo-toast";
+      toast.innerHTML = `
+        <div class="toast-icon">📢</div>
+        <div class="toast-body">
+          <strong>${t("toastTitle")}</strong>
+          <p>${t("toastMessage", personName, formatMoneyMT(amount))}</p>
+        </div>
+      `;
+
+      toastWrap.prepend(toast);
+
+      while (toastWrap.children.length > 2) {
+        toastWrap.removeChild(toastWrap.lastChild);
+      }
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(10px)";
+        toast.style.transition = "0.3s ease";
+      }, 3600);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 4100);
+    }
+
+    function updateOnlineDemo() {
+      if (!DEMO_MODE || !onlineStatusEl) return;
+
+      const total = getDemoOnlineCount();
+      onlineStatusEl.textContent = t("onlineStatus", total);
+    }
+    // ===================
+    // FIM: TOASTS DEMO
+    // ===================
+
+    // ============================
+    // INÍCIO: RELÓGIO E MODAL SAÍDA
+    // ============================
+    function updateClockText() {
+      clockTextEl.textContent = candles.length ? formatClockText() : t("updatedNow");
+    }
+
+    function showExitModal() {
+      if (exitModalShown || !allowExitModal) return;
+      exitModal.classList.add("show");
+      exitModalShown = true;
+    }
+
+    function hideExitModal() {
+      exitModal.classList.remove("show");
+      exitModalShown = false;
+    }
+
+    closeExitModalBtn.addEventListener("click", hideExitModal);
+    langToggleBtn.addEventListener("click", toggleLanguageManually);
+
+    stayBtn.addEventListener("click", function () {
+      hideExitModal();
+    });
+
+    exitModal.addEventListener("click", function (e) {
+      if (e.target === exitModal) hideExitModal();
+    });
+
+    window.addEventListener("beforeunload", function (e) {
+      if (!allowExitModal) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden" && allowExitModal) {
+        sessionStorage.setItem("attemptedLeave", "1");
+      }
+
+      if (document.visibilityState === "visible" && sessionStorage.getItem("attemptedLeave") === "1") {
+        sessionStorage.removeItem("attemptedLeave");
+        setTimeout(showExitModal, 500);
+      }
+    });
+
+    setTimeout(() => {
+      if (allowExitModal) showExitModal();
+    }, 22000);
+
+    function disableExitProtectionOnAction() {
+      allowExitModal = false;
+    }
+    // =================================
+    // FIM: RELÓGIO E MODAL SAÍDA
+    // =================================
+
+    // =====================================
+    // INÍCIO: EVENTOS DOS BOTÕES + PIXEL
+    // =====================================
+    option1Btn.addEventListener("click", function () {
+      disableExitProtectionOnAction();
+      trackLeadClick("option1Btn", OPTION_1_LINK);
+    });
+
+    option2Btn.addEventListener("click", function () {
+      disableExitProtectionOnAction();
+      trackLeadClick("option2Btn", OPTION_2_LINK);
+    });
+
+    stickyOption1Btn.addEventListener("click", function () {
+      disableExitProtectionOnAction();
+      trackLeadClick("stickyOption1Btn", OPTION_1_LINK);
+    });
+
+    stickyOption2Btn.addEventListener("click", function () {
+      disableExitProtectionOnAction();
+      trackLeadClick("stickyOption2Btn", OPTION_2_LINK);
+    });
+    // ==================================
+    // FIM: EVENTOS DOS BOTÕES + PIXEL
+    // ==================================
+
+    // ======================
+    // INÍCIO: INIT
+    // ======================
+    function init() {
+      loadRiskHistory();
+      applyLanguage(detectInitialLanguage());
+      generateInitialCandles();
+      resizeCanvas();
+
+      // Sincroniza imediatamente o avião com o risco inicial.
+      planeTargetY = getPlaneY(currentRisk, riskCanvas.clientHeight);
+      planeVisualY = planeTargetY;
+
+      updateClockText();
+      updateOnlineDemo();
+      trackRiskTime();
+      drawPlane();
+
+      setInterval(advanceCandles, 1700);
+      setInterval(trackRiskTime, 1000);
+      setInterval(updateClockText, 1000);
+      setInterval(createToast, 7000);
+      setInterval(updateOnlineDemo, 5000);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("beforeunload", () => { trackRiskTime(); saveRiskHistory(); });
+    init();
+    // ===================
+    // FIM: INIT
+    // ===================
+
+ 
+  const params = new URLSearchParams(window.location.search);
+  const phone = params.get('phone');
+  if (phone) {
+    setTimeout(function () {
+      fetch('https://rivas09.app.n8n.cloud/webhook/tempo-site', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phone, tempo: 15 }),
+        keepalive: true
+      });
+    }, 15000); // 15 segundos
+  }
+
+  </script>
+</body>
+</html>
